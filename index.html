@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeoPlay | Vanilla+ Minecraft 26.2 Сервер</title>
+  <meta name="description" content="NeoPlay — Улучшенная ванила, новый опыт игры в Minecraft Vanilla Java 26.2. Крюк-кошка, бита госструктур, почта с почтальоном, косметика за достижения и честное выживание без доната на силу.">
+  <meta name="theme-color" content="#FF003F">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Dynamic Canvas & Nebula Glows -->
+  <canvas id="bgCanvas" class="canvas-bg"></canvas>
+  <div class="cyber-grid-overlay"></div>
+  <div class="ambient-nebula">
+    <div class="nebula-glow nebula-1"></div>
+    <div class="nebula-glow nebula-2"></div>
+    <div class="nebula-glow nebula-3"></div>
+  </div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="site-header">
+    <div class="header-container">
+      <!-- Monogram & Brand Logo -->
+      <a href="#hero" class="brand-link" aria-label="NeoPlay Главная">
+        <div class="monogram-badge" title="NeoPlay Monogram">
+          <svg class="monogram-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 24H34V76H22V24Z" fill="#FF1A53"/>
+            <path d="M32 24L54 76H43L22 30V24H32Z" fill="#FF003F"/>
+            <path d="M46 24H56V76H46V24Z" fill="#FF1A53"/>
+            <path d="M52 24H70C82 24 82 48 70 48H52V24Z" stroke="#FF003F" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="76" cy="74" r="4" fill="#FF1A53"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Neo<span>Play</span></span>
+          <span class="brand-tag">Vanilla+ Experience</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#about" class="nav-link">О сервере</a></li>
+          <li><a href="#features" class="nav-link">Фишки</a></li>
+          <li><a href="#how-to-play" class="nav-link">Как играть</a></li>
+          <li><button class="nav-link" data-open-rules>Правила</button></li>
+          <li><a href="#support" class="nav-link nav-link-support">Поддержать</a></li>
+          <li><a href="#contacts" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="header-actions">
+        <!-- Audio Synth Toggle -->
+        <button id="soundToggleBtn" class="sound-toggle-btn" title="Включить кибер-звук" aria-label="Звуковые эффекты">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Открыть мобильное меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO SECTION
+       ======================================================================== -->
+  <section class="hero-section" id="hero">
+    <div class="hero-container">
+      
+      <!-- Version & Status Pill -->
+      <div class="hero-pill reveal">
+        <span class="pill-indicator"></span>
+        <span class="pill-text">Vanilla Java <span class="pill-version">26.2</span></span>
+      </div>
+
+      <!-- Main Glowing Logo Title -->
+      <div class="hero-title-wrapper reveal">
+        <h1 class="hero-title" title="NeoPlay">
+          <span class="glow-part">Neo</span><span class="accent-part">Play</span>
+        </h1>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="hero-subtitle reveal">
+        <strong>Улучшенная ванила, новый опыт игры в Minecraft.</strong><br>
+        Чистое выживание с уникальными предметами, почтой между игроками, косметикой за достижения и честной игрой без доната на силу.
+      </p>
+
+      <!-- Server Action Box: IP -->
+      <div class="server-action-box reveal">
+        
+        <!-- Interactive IP Copy Pill Card -->
+        <div class="ip-copy-card" data-copy-ip="neoplay.mcsh.gg" title="Нажми, чтобы скопировать IP">
+          <div class="ip-info-group">
+            <div class="ip-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+            </div>
+            <div class="ip-meta">
+              <span class="ip-label">Адрес сервера Minecraft</span>
+              <span class="ip-value">neoplay.mcsh.gg</span>
+            </div>
+          </div>
+          <button class="ip-copy-button" type="button" aria-label="Скопировать IP сервера">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span class="btn-copy-text">Скопировать IP</span>
+          </button>
+        </div>
+
+
+      </div>
+
+      <!-- Hero CTA Buttons -->
+      <div class="hero-cta-group reveal">
+        <a href="#how-to-play" class="btn-cyber-primary">
+          <span>Начать играть</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+        <a href="https://discord.gg/7ANWRRBVRX" target="_blank" rel="noopener noreferrer" class="btn-cyber-secondary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span>Наш Discord</span>
+        </a>
+        <a href="https://t.me/+72xr32CZ1YsxNmVi" target="_blank" rel="noopener noreferrer" class="btn-cyber-secondary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span>Наш Telegram</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ABOUT SERVER SECTION (Vanilla+)
+       ======================================================================== -->
+  <section id="about">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <div class="section-tag">Vanilla+ Атмосфера</div>
+        <h2 class="section-title">Почему выбирают <span>NeoPlay</span></h2>
+        <p class="section-description">Мы объединили аутентичную механику классического Minecraft с продуманными современными улучшениями качества игры.</p>
+      </div>
+
+      <div class="features-grid">
+        
+        <!-- Feature 1: Economy -->
+        <div class="feature-card reveal">
+          <div class="feature-icon-box">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Честная экономика</h3>
+          <p class="feature-text">
+            Всё добывается руками: торгуй с игроками, обменивайся через почту и строй свою экономику. Никаких читерских раздач и pay-to-win предметов, обесценивающих труд.
+          </p>
+          <div class="feature-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Без доната на силу
+          </div>
+        </div>
+
+        <!-- Feature 2: Vanilla spirit without clumsy claims -->
+        <div class="feature-card reveal">
+          <div class="feature-icon-box">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title">Ванильный Дух Без Приватов</h3>
+          <p class="feature-text">
+            Забудь о громоздких деревянных топориках и уродливых заборах. Мы защищаем постройки умной системой CoreProtect и строгими правилами против гриферства.
+          </p>
+          <div class="feature-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Защита построек 24/7
+          </div>
+        </div>
+
+        <!-- Feature 3: Anti-Cheat & Fairplay -->
+        <div class="feature-card reveal">
+          <div class="feature-icon-box">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+            </svg>
+          </div>
+          <h3 class="feature-title">Защита от Читов</h3>
+          <p class="feature-text">
+            Передовой машинный эвристический античит блокирует X-Ray, Fly, KillAura и авто-кликеры на лету. Равные условия игры для каждого шахтёра и строителя.
+          </p>
+          <div class="feature-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Интеллектуальный AntiCheat
+          </div>
+        </div>
+
+        <!-- Feature 4: 20.0 TPS Stability -->
+        <div class="feature-card reveal">
+          <div class="feature-icon-box">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </div>
+          <h3 class="feature-title">Оптимизированный сервер</h3>
+          <p class="feature-text">
+            Ядро Paper с тонкой настройкой, ограничение лаг-машин и регулярные автоперезапуски, чтобы сервер всегда работал плавно и без микрофризов.
+          </p>
+          <div class="feature-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Плавная игра без лагов
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========================================================================
+       SERVER FEATURES (unique items & mechanics)
+       ======================================================================== -->
+  <section id="features" style="padding-top: 20px;">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <div class="section-tag">Только на NeoPlay</div>
+        <h2 class="section-title">Фишки <span>сервера</span></h2>
+        <p class="section-description">Механики, которых нет в обычной ваниле. Своё 3D для предметов — в ресурспаке сервера, он ставится сам при входе.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="showcase-card reveal">
+          <div class="showcase-art"><img src="img/hook.png" alt="Крюк-кошка — 3D-модель предмета" loading="lazy" width="285" height="509"></div>
+          <div class="showcase-body">
+            <div class="showcase-tag">Редкий предмет</div>
+            <h3 class="showcase-title">Крюк-кошка</h3>
+            <p class="showcase-text">Забрось на любой блок и подтяни — тебя рывком притянет к крюку. Следующее падение без урона. Лежит в сундуках затонувших кораблей, джунглевых храмов, закопанных кладов и аванпостов разбойников.</p>
+            <ul class="showcase-list">
+              <li>Дальность до 30 блоков</li>
+              <li>Шанс найти — от 1 до 7%</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="showcase-card reveal">
+          <div class="showcase-art"><img src="img/bat.png" alt="Бита — 3D-модель предмета" loading="lazy" width="344" height="542"></div>
+          <div class="showcase-body">
+            <div class="showcase-tag showcase-tag-law">Только для госструктур</div>
+            <h3 class="showcase-title">Бита</h3>
+            <p class="showcase-text">Оружие порядка. Один удар — и нарушитель падает на спину, над головой кружатся звёзды, а встать он сможет только через пару секунд. В мире не появляется: выдаётся сотрудникам госструктур.</p>
+            <ul class="showcase-list">
+              <li>Нокаут на 3 секунды</li>
+              <li>Защита от повторного нокаута</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="mini-features">
+        <div class="mini-card reveal">
+          <div class="mini-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M3 7l9 6 9-6"></path><path d="M8 3h8"></path></svg></div>
+          <h4 class="mini-title">Почта</h4>
+          <p class="mini-text">Напиши <code>/mail</code> — из облака дыма появится почтальон. Положи вещи, заплати изумрудами и назови ник. Посылку получит только адресат, даже если он не в сети.</p>
+        </div>
+        <div class="mini-card reveal">
+          <div class="mini-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.5 9 9 12 2"></polygon></svg></div>
+          <h4 class="mini-title">Косметика</h4>
+          <p class="mini-text">Следы из частиц и титулы в чате за часы игры и сложные достижения: от «Нот» за 5 часов до «Легенды» за 500. Меню — <code>/cosmetics</code>.</p>
+        </div>
+        <div class="mini-card reveal">
+          <div class="mini-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 1-5 2 1 3 2 3 4"></path><rect x="4" y="15" width="16" height="7" rx="1.5"></rect></svg></div>
+          <h4 class="mini-title">Плавильная печь</h4>
+          <p class="mini-text">Плавит всё, что и обычная печь, — еду, песок, глину, брёвна — и в два раза быстрее.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       HOW TO PLAY SECTION
+       ======================================================================== -->
+  <section id="how-to-play" style="padding-top: 20px;">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <div class="section-tag">Быстрый Старт</div>
+        <h2 class="section-title">Как начать <span>играть</span></h2>
+        <p class="section-description">Три простых шага разделяют тебя от лучшего выживания. Подключение занимает меньше минуты!</p>
+      </div>
+
+      <div class="steps-wrapper">
+        <div class="step-card reveal">
+          <div class="step-number">01</div>
+          <h4 class="step-title">Запусти Minecraft</h4>
+          <p class="step-desc">Подойдет как лицензионный лаунчер, так и любой другой. Актуальная версия: <strong>Vanilla Java 26.2</strong>.</p>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-number">02</div>
+          <h4 class="step-title">Введи наш IP</h4>
+          <p class="step-desc">Открой раздел «Сетевая игра», нажми «Добавить сервер» и введи IP-адрес: <strong>neoplay.mcsh.gg</strong>. При входе прими ресурспак сервера — в нём модели предметов и логотип.</p>
+        </div>
+
+        <div class="step-card reveal">
+          <div class="step-number">03</div>
+          <h4 class="step-title">Строй и побеждай</h4>
+          <p class="step-desc">Ищи крюк-кошку в древних сундуках, отправляй посылки через /mail, открывай косметику в /cosmetics и знакомься с дружелюбными игроками.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SUPPORT SERVER SECTION (Boosty)
+       ======================================================================== -->
+  <section id="support" class="support-section">
+    <div class="section-container">
+      <div class="support-card reveal">
+        <div class="support-glow" aria-hidden="true"></div>
+        <div class="support-content">
+          <div class="section-tag">Поддержка проекта</div>
+          <h2 class="section-title">Поддержи <span>NeoPlay</span></h2>
+          <p class="support-text">
+            Сервер живёт благодаря игрокам. Твоя поддержка на Boosty помогает оплачивать хостинг,
+            держать стабильные 20 TPS и развивать проект — без доната за преимущества в игре.
+          </p>
+          <ul class="support-perks">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              Оплата хостинга
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              Стабильная работа
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Без pay-to-win
+            </li>
+          </ul>
+        </div>
+        <div class="support-action">
+          <div class="support-heart" aria-hidden="true">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          </div>
+          <a href="https://boosty.to/sdygal/posts/5beda316-7bb2-4c1e-af7b-0cd48adadc3c?share=post_link" target="_blank" rel="noopener noreferrer" class="btn-boosty">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.66 14.38L7.07 0h6.31l-1.6 5.51h.04c.1-.03 7.1-1.96 9.05 3.17 1.6 4.2-1.45 9.35-6.62 11.6C9.08 22.7 2.99 22.56 1.4 18.42c-.4-1.04-.06-2.86 1.26-4.04zm7.66 3.15c1.95 0 3.86-1.98 4.35-3.98.47-1.95-.46-3.05-2.06-3.05-1.94 0-3.73 1.66-4.28 3.79-.5 1.96.39 3.24 1.99 3.24z"/></svg>
+            <span>Поддержать на Boosty</span>
+          </a>
+          <span class="support-note">Любая сумма — уже огромный вклад ❤</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" id="contacts">
+    <div class="section-container">
+      <div class="footer-top">
+        
+        <!-- Brand Info -->
+        <div class="footer-brand-col">
+          <a href="#hero" class="brand-link" style="margin-bottom: 12px; display: inline-flex;">
+            <div class="monogram-badge">
+              <svg class="monogram-svg" viewBox="0 0 100 100" fill="none">
+                <path d="M22 24H34V76H22V24Z" fill="#FF1A53"/>
+                <path d="M32 24L54 76H43L22 30V24H32Z" fill="#FF003F"/>
+                <path d="M46 24H56V76H46V24Z" fill="#FF1A53"/>
+                <path d="M52 24H70C82 24 82 48 70 48H52V24Z" stroke="#FF003F" stroke-width="9.5" stroke-linecap="round"/>
+                <circle cx="76" cy="74" r="4" fill="#FF1A53"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">Neo<span>Play</span></span>
+            </div>
+          </a>
+          <p>
+            Сервер нового поколения с духом улучшенной ванилы. Исследуй, строй и развивайся вместе с нами в мире чистого выживания.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+          <h4 class="footer-title">Навигация</h4>
+          <ul class="footer-links">
+            <li><a href="#hero">Главный экран</a></li>
+            <li><a href="#about">О сервере</a></li>
+            <li><a href="#features">Фишки сервера</a></li>
+            <li><a href="#how-to-play">Как начать играть</a></li>
+            <li><a href="#support">Поддержать сервер</a></li>
+          </ul>
+        </div>
+
+        <!-- Documentation & Rules -->
+        <div>
+          <h4 class="footer-title">Информация</h4>
+          <ul class="footer-links">
+            <li><button data-open-rules>Правила сервера</button></li>
+            <li><a href="#" data-copy-ip="neoplay.mcsh.gg">Скопировать IP</a></li>
+          </ul>
+        </div>
+
+        <!-- Social Media Buttons -->
+        <div>
+          <h4 class="footer-title">Сообщество</h4>
+          <div class="social-links-grid">
+            
+            <!-- Discord -->
+            <a href="https://discord.gg/7ANWRRBVRX" target="_blank" rel="noopener noreferrer" class="social-btn" title="Discord" aria-label="Discord">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.893.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+              </svg>
+            </a>
+
+            <!-- Boosty -->
+            <a href="https://boosty.to/sdygal/posts/5beda316-7bb2-4c1e-af7b-0cd48adadc3c?share=post_link" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-boosty" title="Поддержать на Boosty" aria-label="Boosty">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.66 14.38L7.07 0h6.31l-1.6 5.51h.04c.1-.03 7.1-1.96 9.05 3.17 1.6 4.2-1.45 9.35-6.62 11.6C9.08 22.7 2.99 22.56 1.4 18.42c-.4-1.04-.06-2.86 1.26-4.04zm7.66 3.15c1.95 0 3.86-1.98 4.35-3.98.47-1.95-.46-3.05-2.06-3.05-1.94 0-3.73 1.66-4.28 3.79-.5 1.96.39 3.24 1.99 3.24z"/></svg>
+            </a>
+
+            <!-- Telegram -->
+            <a href="https://t.me/+72xr32CZ1YsxNmVi" target="_blank" rel="noopener noreferrer" class="social-btn" title="Telegram" aria-label="Telegram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>NeoPlay</strong>. Все права защищены.
+        </div>
+        <div>
+          Not an official Minecraft product. We are not approved by or associated with Mojang or Microsoft.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL: SERVER RULES
+       ======================================================================== -->
+  <div class="modal-overlay" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-dialog" style="max-width: 720px;">
+      <button class="modal-close-btn" onclick="closeModal('rulesModal')" aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="modal-header">
+        <div style="font-size: 12px; font-family: var(--font-code); color: var(--neon-red-bright); letter-spacing: 2px; text-transform: uppercase;">Свод законов</div>
+        <h3 class="modal-title" id="rulesTitle">Правила сервера NeoPlay</h3>
+        <p class="modal-subtitle">Соблюдение правил обязательно для всех игроков сервера</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 22px; font-size: 14px; color: #C3C3DC; line-height: 1.6; max-height: 60vh; overflow-y: auto; padding-right: 8px;">
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px; display: block; margin-bottom: 8px;">1. Читы и стороннее ПО</strong>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">1.1. Запрещенный софт.</strong> Использование любых чит-клиентов, модификаций или скриптов, дающих нечестное преимущество над другими игроками (X-Ray, Killaura, Fly, Baritone, автокликеры и аналоги). <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: бан навсегда.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">1.2. Разрешенные модификации.</strong> Разрешены только клиентские моды для оптимизации и визуального удобства (Sodium, OptiFine, Litematica, ReplayMod, Plasmo Voice). Голосовой чат на сервере работает только через Plasmo Voice. Использование мини-карт с радаром игроков, мобов или пещер запрещено. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: предупреждение, при повторе — бан на 7 дней.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">1.3. Укрывательство читеров.</strong> Намеренное сокрытие факта использования читов другими игроками или совместная игра с читером ради получения ресурсов. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: бан на 14 дней и обнуление полученных ресурсов.</span></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px; display: block; margin-bottom: 8px;">2. Гриферство и воровство</strong>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">2.1. Порча имущества.</strong> Разрушение, поджог, затопление или любое другое изменение чужих построек без разрешения владельца. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: откат действий и бан от 14 дней до перманентного.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">2.2. Воровство.</strong> Кража ресурсов из чужих сундуков, бочек, рамок, вагонеток или инвентарей мобов (например, ослов и лам). <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: возврат вещей и бан на 7 дней.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">2.3. Ловушки и убийства.</strong> Создание ловушек на чужих территориях, в общественных местах или заманивание игроков с целью убийства и присвоения лута. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: бан на 14 дней.</span></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px; display: block; margin-bottom: 8px;">3. Взаимодействие и PvP</strong>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">3.1. Правила PvP.</strong> Нападение и убийство игроков разрешено только по обоюдному согласию, на специальных аренах или во время официальных ивентов. Исключение — самооборона на своей территории. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: возврат вещей и бан на 3 дня.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">3.2. Мошенничество.</strong> Обман при проведении торговых сделок, невыполнение условий договора или продажа поддельных предметов (переименованных на наковальне). <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: возврат ресурсов и бан на 7 дней.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">3.3. Помеха игре.</strong> Намеренное преследование игрока, блокировка проходов к базам или порталам, мешающая нормальному игровому процессу. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: кик или бан на 1 день.</span></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px; display: block; margin-bottom: 8px;">4. Территории и строительство</strong>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">4.1. Границы баз.</strong> Запрещено строиться вплотную к чужим базам без согласия их владельцев. Свою территорию необходимо отмечать табличками с ником. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: снос постройки.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">4.2. Порча ландшафта.</strong> Запрещено выкапывать огромные ямы, разливать лаву или воду на поверхности вблизи спавна и чужих баз, а также оставлять висящие кроны деревьев. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: предупреждение или бан на 2 дня.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">4.3. Непристойные постройки.</strong> Строительство объектов, нарушающих моральные нормы, оскорбляющих игроков или содержащих запрещенную символику. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: снос постройки и бан на 7 дней.</span></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px; display: block; margin-bottom: 8px;">5. Баги и нагрузка на сервер</strong>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">5.1. Дюпы и уязвимости.</strong> Использование багов игры или модов для клонирования предметов, обхода ограничений или получения опыта. Исключение: дюперы ТНТ в механизмах (например, для расчистки территории или копания) — разрешены. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: бан навсегда с полным вайпом аккаунта.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">5.2. Лаг-машины.</strong> Создание механизмов, намеренно вызывающих падение TPS сервера. Крупные фермы обязаны иметь рычаг отключения. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: снос механизма и бан от 7 дней.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">5.3. Лимит сущностей.</strong> Запрещено скапливать больше 60 мобов, вагонеток или рамок в одном чанке. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: очистка сущностей без компенсации.</span></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px; display: block; margin-bottom: 8px;">6. Общение и чат</strong>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">6.1. Токсичность и оскорбления.</strong> Запрещены прямые оскорбления, травля, угрозы в реальной жизни и разжигание конфликтов на почве политики, религии или национальности. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: мут от 2 часов до бана.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">6.2. Спам и реклама.</strong> Запрещен флуд, капс в больших объемах, попрошайничество у администрации и реклама сторонних серверов или ресурсов. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: мут от 1 часа до перманентного.</span></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: #FFFFFF; font-size: 16px; display: block; margin-bottom: 8px;">7. Аккаунты и администрация</strong>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;">
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">7.1. Реальная торговля.</strong> Покупка или продажа аккаунтов, внутриигровых предметов и услуг за реальные деньги. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: бан навсегда.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">7.2. Твинк-аккаунты.</strong> Запрещено использование дополнительных аккаунтов для обхода бана, мута или получения двойных наград. <span style="display: block; color: var(--neon-red-bright); font-size: 13px; margin-top: 2px;">Наказание: бан всех аккаунтов.</span></li>
+            <li style="padding-left: 12px; border-left: 2px solid rgba(255,255,255,0.12);"><strong style="color: #FFFFFF;">7.3. Решения администрации.</strong> Администрация оставляет за собой право выдать наказание за действия, не описанные в правилах, если они наносят прямой вред серверу или его игрокам.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <button class="btn-cyber-primary" style="width: 100%; justify-content: center;" onclick="closeModal('rulesModal')">
+          <span>Я согласен с правилами</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/background.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
