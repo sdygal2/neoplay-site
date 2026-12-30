@@ -2170,3 +2170,84 @@ section {
 @media (prefers-reduced-motion: reduce) {
   .showcase-art img { animation: none; }
 }
+
+/* ==========================================================================
+   Neo+ privilege
+   ========================================================================== */
+:root { --np-pink: #FF55FF; }
+.np-pink, .section-title span.np-pink { color: var(--np-pink); text-shadow: 0 0 18px rgba(255, 85, 255, 0.45); }
+.nav-link-neoplus { color: var(--np-pink); }
+.np-card {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 40px;
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(255, 85, 255, 0.07), var(--bg-card) 55%);
+  border: 1px solid rgba(255, 85, 255, 0.28);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.np-perks { display: flex; flex-direction: column; gap: 30px; }
+.np-heading {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+.np-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.np-list li { display: flex; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.np-list strong { color: #FFFFFF; font-weight: 600; }
+.np-check { color: var(--np-pink); flex-shrink: 0; }
+.np-list code {
+  font-family: var(--font-code);
+  font-size: 13px;
+  color: #FFFFFF;
+  background: rgba(255, 85, 255, 0.14);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.np-buy { display: flex; flex-direction: column; justify-content: center; gap: 20px; }
+.np-preview {
+  font-family: var(--font-code);
+  font-size: 14px;
+  color: #FFFFFF;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-sm);
+}
+.np-plans { display: flex; flex-direction: column; gap: 12px; }
+.np-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  color: #FFFFFF;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 85, 255, 0.28);
+  border-radius: var(--radius-md);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.np-plan:hover, .np-plan:focus-visible { background: rgba(255, 85, 255, 0.14); border-color: var(--np-pink); }
+.np-plan-best { background: rgba(255, 85, 255, 0.12); border-color: var(--np-pink); }
+.np-plan-info { display: flex; flex-direction: column; gap: 2px; }
+.np-plan-name { font-size: 17px; font-weight: 700; }
+.np-plan-name em {
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  color: #14060f;
+  background: var(--np-pink);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+.np-plan-note { font-size: 13px; color: var(--text-muted); }
+.np-plan-price { font-family: var(--font-display); font-size: 30px; font-weight: 800; white-space: nowrap; }
+.np-how { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; color: var(--text-muted); }
+@media (max-width: 900px) {
+  .np-card { grid-template-columns: 1fr; padding: 28px 22px; gap: 30px; }
+}
